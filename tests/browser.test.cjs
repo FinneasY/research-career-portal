@@ -16,12 +16,12 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{
 browser=await chromium.launch({headless:true});
 for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
-const page=await browser.newPage({viewport});let errors=[];
+const page=await browser.newPage({viewport,colorScheme:'light'});let errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 // Public UI does not require Supabase; test it independently of the CDN.
 await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());
 await page.goto('http://127.0.0.1:'+server.address().port);
-await page.waitForFunction(n=>document.querySelector('#view .metric b')?.textContent===String(n),jobs.length);
+await page.locator('#view .metric').first().getByText(String(jobs.length),{exact:true}).waitFor();
 assert.equal(await page.locator('#view .metric').count(),12);
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
 assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
