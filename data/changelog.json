@@ -36,5 +36,22 @@
     ],
     "updated": [],
     "note": "Seven official opportunities verified via PREDOC.org, university and J-PAL sites. Visa constraints and rolling conditions noted; historical records preserved."
+  },
+  {
+    "date": "2026-12-12",
+    "action": "incremental import",
+    "added": [
+      "rfberlin-cream-data-20261117",
+      "ifh-goettingen-kipra-2026",
+      "diw-soep-8-26-st",
+      "lshtm-php-ghd-2026-15",
+      "eui-rsc-30-2026",
+      "bu-armitage-ostriker-2027",
+      "cbpp-federal-fiscal-2027",
+      "aec-spring-2027-ra",
+      "cwru-224"
+    ],
+    "updated": [],
+    "note": "Expanded US and European opportunities beyond elite university predocs; official listings or identified university reposts, dates and work-authorization caveats recorded. Unconfirmed CWRU vacancy marked unverified. Public records only."
   }
 ]
