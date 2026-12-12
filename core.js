@@ -16,5 +16,33 @@ const counts=xs=>Object.entries(xs.reduce((a,x)=>(a[x]=(a[x]||0)+1,a),Object.cre
 const events=(jobs,state,t=day(),n=30)=>{let last=addDays(t,n),rows=[];jobs.filter(j=>active(j,t)&&j.deadline).forEach(j=>rows.push({date:j.deadline,title:j.institution+" · "+j.title,type:"deadline",id:j.id}));Object.entries(state.applications).forEach(([id,a])=>{for(const [key,type] of [["followup_at","follow-up"],["interview_at","interview"]])if(a[key])rows.push({date:a[key],title:jobs.find(j=>j.id===id)?.title||id,type,id})});state.tasks.filter(x=>!x.done).forEach(x=>rows.push({date:x.date,title:x.title,type:"task",id:x.id}));return rows.filter(x=>x.date&&x.date>=t&&x.date<=last).sort((a,b)=>a.date.localeCompare(b.date))};
 const change=(old,patch,t=new Date().toISOString())=>{let a={...old,...patch};if(old.status!==a.status)a.history=[...(old.history||[]),{status:a.status,at:t}];return a};
 const weeks=(jobs,apps,t=day())=>Array.from({length:8},(_,i)=>{const end=addDays(t,-7*(7-i)),start=addDays(end,-6),a=Object.values(apps),within=d=>d&&d>=start&&d<=end,by=d=>d&&d<=end;const sent=a.filter(x=>by(x.applied_at));return {week:start,new:jobs.filter(j=>within(j.first_seen)).length,applications:a.filter(x=>within(x.applied_at)).length,cumulative:sent.length,rate:sent.length?Math.round(100*sent.filter(x=>by(x.reply_at)).length/sent.length):null}});
-const api={statuses,responseStates,submittedStates,initial,day,addDays,active,effective,match,stats,counts,events,change,weeks};if(typeof module!=="undefined")module.exports=api;else root.Core=api;
+
+// Private reviewed patch, not a full backup. No deletes or arbitrary keys.
+const applyPatch=(state,patch,revision,jobs,t=new Date().toISOString())=>{
+  if(!patch||patch.version!==1||patch.base_revision!==revision||!Array.isArray(patch.applications)||!patch.applications.length||patch.applications.length>100)throw Error("Invalid or stale patch revision");
+  const next=JSON.parse(JSON.stringify(state)),seen=new Set(),allowed=new Set(["status","priority","applied_at","contact_at","followup_at","interview_at","reply_at","email_ref","material_status","notes","tags","result","referees"]);
+  const dateKeys=new Set(["applied_at","contact_at","followup_at","interview_at","reply_at"]);
+  for(const item of patch.applications){
+    if(!item||typeof item.job_id!=="string"||!jobs.some(j=>j.id===item.job_id)||seen.has(item.job_id)||!item.changes||typeof item.changes!=="object"||Array.isArray(item.changes))throw Error("Unknown or duplicate job ID");
+    seen.add(item.job_id);
+    const old=next.applications[item.job_id]||{status:"unprocessed",priority:"P2",history:[]},changes=item.changes;
+    for(const [k,v] of Object.entries(changes)){
+      if(!allowed.has(k)||typeof v!=="string"||v.length>10000)throw Error("Unsupported patch field: "+k);
+      if(dateKeys.has(k)&&v&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))throw Error("Invalid date: "+k);
+    }
+    if("status"in changes&&!statuses.includes(changes.status))throw Error("Invalid application status");
+    if("priority"in changes&&!["P0","P1","P2"].includes(changes.priority))throw Error("Invalid priority");
+    if(changes.status&&changes.status!==old.status&&submittedStates.includes(changes.status)){
+      if(typeof item.evidence!=="string"||!item.evidence.trim()||item.evidence.length>1000)throw Error("Submitted/replied statuses require a real evidence reference");
+      if(!(changes.applied_at||old.applied_at))throw Error("Application date required");
+      if(responseStates.includes(changes.status)&&!(changes.reply_at||old.reply_at))throw Error("Reply date required");
+    }
+    const updated=change(old,changes,t);
+    if(item.evidence&&updated.history?.length>(old.history||[]).length)updated.history.at(-1).evidence=String(item.evidence).slice(0,1000);
+    next.applications[item.job_id]=updated;
+  }
+  return next;
+};
+
+const api={applyPatch,statuses,responseStates,submittedStates,initial,day,addDays,active,effective,match,stats,counts,events,change,weeks};if(typeof module!=="undefined")module.exports=api;else root.Core=api;
 })(globalThis);

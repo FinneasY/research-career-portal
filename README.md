@@ -12,3 +12,5 @@ Public: Dashboard, Opportunities, Calendar, Activity. Private after Supabase set
 - [Public data schema](data/jobs.schema.json)
 
 Testing: python scripts/validate.py; node tests/core.test.cjs; node --check app.js. GitHub Actions checks and deploys static assets. Supabase provisioning and end-to-end private access tests require the owner's project and account. Gmail automation and direct private ChatGPT connector are not enabled; manual evidence entry is implemented. No paid API required. Never commit private records, tokens, credentials or materials.
+
+Private reviewed patches and CI PostgreSQL RLS checks are included; live Supabase project authorization remains required.

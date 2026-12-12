@@ -24,9 +24,29 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.test.cjs
+  security:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-test-only
+          POSTGRES_DB: portal_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: ci-test-only
+      PGDATABASE: portal_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -f tests/postgres_fixture.sql -f supabase/schema.sql -f supabase/schema.sql -f tests/rls.test.sql
   deploy:
     if: github.event_name != 'pull_request'
-    needs: validate
+    needs: [validate, security]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -48,3 +68,8 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify public deployment over HTTPS
+        run: |
+          curl --fail --retry 6 --retry-all-errors --retry-delay 5 -sS https://finneasy.github.io/research-career-portal/ | grep -q 'Research Career Portal'
+          curl --fail --retry 6 --retry-all-errors --retry-delay 5 -sS https://finneasy.github.io/research-career-portal/data/jobs.json -o /tmp/live-jobs.json
+          python -c "import json; d=json.load(open('/tmp/live-jobs.json')); assert d['version']==1 and isinstance(d['jobs'],list); print('Live public jobs:',len(d['jobs']))"
