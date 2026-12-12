@@ -21,6 +21,9 @@ jobs:
       - if: github.event_name == 'push'
         run: python scripts/validate.py "${{ github.event.before }}"
       - run: node --check app.js && node tests/core.test.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.test.cjs
   deploy:
     if: github.event_name != 'pull_request'
     needs: validate
