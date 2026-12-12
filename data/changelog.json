@@ -10,5 +10,16 @@
     ],
     "updated": [],
     "note": "Four official HKU listings reviewed; no private information."
+  },
+  {
+    "date": "2026-12-12",
+    "action": "incremental import",
+    "added": [
+      "eduhk-2601046",
+      "hku-538059",
+      "polyu-261211003"
+    ],
+    "updated": [],
+    "note": "Two official vacancy announcements and one official list entry (unverified) added."
   }
 ]
