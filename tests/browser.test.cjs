@@ -4,6 +4,7 @@ const {createServer} = require('node:http');
 const {readFile} = require('node:fs/promises');
 const path = require('node:path');
 const root=path.resolve(__dirname,'..');
+const jobs=require('../data/jobs.json').jobs;
 (async()=>{
 const server=createServer(async(req,res)=>{
 const url=new URL(req.url,'http://localhost');
@@ -20,16 +21,17 @@ page.on('pageerror',e=>errors.push(e.message));
 // Public UI does not require Supabase; test it independently of the CDN.
 await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());
 await page.goto('http://127.0.0.1:'+server.address().port);
-await page.waitForFunction(()=>document.querySelector('#view .metric b')?.textContent==='7');
+await page.waitForFunction(n=>document.querySelector('#view .metric b')?.textContent===String(n),jobs.length);
 assert.equal(await page.locator('#view .metric').count(),12);
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
-assert.equal(await page.locator('#view article').count(),7);
-await page.locator('#query').fill('Bishai');
-assert.equal(await page.locator('#view article').count(),1);
+assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
+await page.locator('#query').fill(jobs[0].id);
+assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter(j=>JSON.stringify(j).toLowerCase().includes(jobs[0].id.toLowerCase())).length));
 await page.locator('#query').fill('');
 await page.locator('#jobStatus').selectOption('unverified');
-assert.equal(await page.locator('#view article').count(),1);
-await page.getByRole('button',{name:'Details',exact:true}).click();
+assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter(j=>j.status==='unverified').length));
+await page.locator('#jobStatus').selectOption('');
+await page.getByRole('button',{name:'Details',exact:true}).first().click();
 assert.equal(await page.locator('dialog').isVisible(),true);
 await page.getByRole('button',{name:'×',exact:true}).click();
 await page.locator('#theme').click();
