@@ -52,5 +52,7 @@ const applyPatch=(state,patch,revision,jobs,t=new Date().toISOString())=>{
   return next;
 };
 
-const api={applyPatch,statuses,responseStates,submittedStates,initial,day,addDays,active,effective,match,stats,counts,events,change,weeks};if(typeof module!=="undefined")module.exports=api;else root.Core=api;
+// Cumulative, nested milestones. Later stages need not imply a specific interview or task.
+const funnel=apps=>{const tracked=Object.values(apps),sent=tracked.filter(a=>a.applied_at||historyHas(a,submittedStates)),prepared=tracked.filter(a=>sent.includes(a)||historyHas(a,["preparing","draft"])),responded=sent.filter(a=>a.reply_at||historyHas(a,responseStates)),advanced=responded.filter(a=>historyHas(a,["task","interview","waitlist","offer"])),offers=advanced.filter(a=>historyHas(a,["offer"]));return [tracked.length,prepared.length,sent.length,responded.length,advanced.length,offers.length]};
+const api={funnel,applyPatch,statuses,responseStates,submittedStates,initial,day,addDays,active,effective,match,stats,counts,events,change,weeks};if(typeof module!=="undefined")module.exports=api;else root.Core=api;
 })(globalThis);

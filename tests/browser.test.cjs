@@ -23,6 +23,8 @@ await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());
 await page.goto('http://127.0.0.1:'+server.address().port);
 await page.locator('#view .metric').first().getByText(String(jobs.length),{exact:true}).waitFor();
 assert.equal(await page.locator('#view .metric').count(),12);
+const fold=page.locator('#view details.fold').first();if(await fold.count()){assert.equal(await fold.getAttribute('open'),null);await fold.locator('summary').click();assert.notEqual(await fold.getAttribute('open'),null);await fold.locator('summary').click();assert.equal(await fold.getAttribute('open'),null);}
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'dashboard overflow');
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
 assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
 await page.locator('#query').fill(jobs[0].id);
