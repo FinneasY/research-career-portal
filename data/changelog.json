@@ -53,5 +53,28 @@
     ],
     "updated": [],
     "note": "Expanded US and European opportunities beyond elite university predocs; official listings or identified university reposts, dates and work-authorization caveats recorded. Unconfirmed CWRU vacancy marked unverified. Public records only."
+  },
+  {
+    "date": "2026-12-12",
+    "action": "incremental import",
+    "added": [
+      "eduhk-2601063",
+      "eduhk-2600738",
+      "eduhk-2601016",
+      "hksyu-adsci-ar-elderly-20261208",
+      "hksyu-rcdebi-elderly-care-20261110",
+      "hksyu-sw-social-capital-20260528",
+      "sfu-26-115-ss-ra",
+      "urban-r-801655",
+      "wayne-state-cbhj-3783",
+      "duke-1450534300",
+      "liverpool-119834",
+      "sheffield-3530",
+      "cardiff-dtu892",
+      "cemfi-2026-k",
+      "jpal-105607"
+    ],
+    "updated": [],
+    "note": "Expanded Hong Kong, US, European and global public research vacancies. Official PDF and listings checked where available, incomplete or older leads explicitly marked unverified. UVA vacancy excluded as employer reports filled. Existing records unchanged; no private data."
   }
 ]
