@@ -21,33 +21,7 @@ page.on('pageerror',e=>errors.push(e.message));
 // Public UI does not require Supabase; test it independently of the CDN.
 await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());
 await page.goto('http://127.0.0.1:'+server.address().port);
-await page.locator('#view .metric b').first().filter({hasText:new RegExp('^'+jobs.length+'
-assert.equal(await page.locator('#view .metric').count(),12);
-await page.getByRole('button',{name:'Opportunities',exact:true}).click();
-assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
-await page.locator('#query').fill(jobs[0].id);
-assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter(j=>JSON.stringify(j).toLowerCase().includes(jobs[0].id.toLowerCase())).length));
-await page.locator('#query').fill('');
-await page.locator('#jobStatus').selectOption('unverified');
-assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter(j=>j.status==='unverified').length));
-await page.locator('#jobStatus').selectOption('');
-await page.getByRole('button',{name:'Details',exact:true}).first().click();
-assert.equal(await page.locator('dialog').isVisible(),true);
-await page.getByRole('button',{name:'×',exact:true}).click();
-await page.locator('#theme').click();
-assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-await page.locator('#lang').click();
-assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
-assert.equal(await page.getByRole('heading',{name:'岗位数据库'}).count(),1);
-await page.getByRole('button',{name:'申请管理',exact:true}).click();
-assert.equal(await page.getByText('登录后查看或修改私人数据。',{exact:true}).count(),1);
-assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal page overflow');
-assert.deepEqual(errors,[]);
-await page.close();
-}
-console.log('Public desktop/mobile browser tests passed');
-}finally{await browser?.close();await new Promise(r=>server.close(r))}
-})().catch(e=>{console.error(e);process.exitCode=1});)}).waitFor();
+await page.waitForFunction(n=>document.querySelector('#view .metric b')?.textContent===String(n),jobs.length);
 assert.equal(await page.locator('#view .metric').count(),12);
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
 assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
