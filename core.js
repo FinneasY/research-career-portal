@@ -19,10 +19,10 @@ const weeks=(jobs,apps,t=day())=>Array.from({length:8},(_,i)=>{const end=addDays
 
 // Private reviewed patch, not a full backup. No deletes or arbitrary keys.
 const applyPatch=(state,patch,revision,jobs,t=new Date().toISOString())=>{
-  if(!patch||patch.version!==1||patch.base_revision!==revision||!Array.isArray(patch.applications)||!patch.applications.length||patch.applications.length>100)throw Error("Invalid or stale patch revision");
+  if(!patch||patch.version!==1||patch.base_revision!==revision||!Array.isArray(patch.applications??[])||!Array.isArray(patch.tasks??[])||(!(patch.applications??[]).length&&!(patch.tasks??[]).length)||(patch.applications??[]).length>100||(patch.tasks??[]).length>100)throw Error("Invalid or stale patch revision");
   const next=JSON.parse(JSON.stringify(state)),seen=new Set(),allowed=new Set(["status","priority","applied_at","contact_at","followup_at","interview_at","reply_at","email_ref","material_status","notes","tags","result","referees"]);
   const dateKeys=new Set(["applied_at","contact_at","followup_at","interview_at","reply_at"]);
-  for(const item of patch.applications){
+  for(const item of (patch.applications??[])){
     if(!item||typeof item.job_id!=="string"||!jobs.some(j=>j.id===item.job_id)||seen.has(item.job_id)||!item.changes||typeof item.changes!=="object"||Array.isArray(item.changes))throw Error("Unknown or duplicate job ID");
     seen.add(item.job_id);
     const old=next.applications[item.job_id]||{status:"unprocessed",priority:"P2",history:[]},changes=item.changes;
@@ -40,6 +40,14 @@ const applyPatch=(state,patch,revision,jobs,t=new Date().toISOString())=>{
     const updated=change(old,changes,t);
     if(item.evidence&&updated.history?.length>(old.history||[]).length)updated.history.at(-1).evidence=String(item.evidence).slice(0,1000);
     next.applications[item.job_id]=updated;
+  }
+  const taskIds=new Set();
+  for(const task of (patch.tasks??[])){
+    if(!task||Object.keys(task).some(k=>!["id","job_id","title","date"].includes(k))||typeof task.id!=="string"||!/^application-[a-z0-9-]{1,180}$/.test(task.id)||taskIds.has(task.id)||!jobs.some(j=>j.id===task.job_id)||typeof task.title!=="string"||!task.title.trim()||task.title.length>500||typeof task.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(task.date)||!Number.isFinite(Date.parse(task.date))||new Date(task.date).toISOString().slice(0,10)!==task.date)throw Error("Invalid application task");
+    taskIds.add(task.id);
+    const previous=next.tasks.find(x=>x.id===task.id);
+    if(previous){if(previous.job_id!==task.job_id)throw Error("Task ID conflict");continue;}
+    next.tasks.push({id:task.id,job_id:task.job_id,title:task.title,date:task.date,done:false});
   }
   return next;
 };
