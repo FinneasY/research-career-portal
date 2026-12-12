@@ -73,3 +73,5 @@ jobs:
           curl --fail --retry 6 --retry-all-errors --retry-delay 5 -sS https://finneasy.github.io/research-career-portal/ | grep -q 'Research Career Portal'
           curl --fail --retry 6 --retry-all-errors --retry-delay 5 -sS https://finneasy.github.io/research-career-portal/data/jobs.json -o /tmp/live-jobs.json
           python -c "import json; d=json.load(open('/tmp/live-jobs.json')); assert d['version']==1 and isinstance(d['jobs'],list); print('Live public jobs:',len(d['jobs']))"
+      - name: Verify live Supabase anonymous access restrictions
+        run: node scripts/check-live-cloud.cjs

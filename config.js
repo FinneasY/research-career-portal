@@ -1,3 +1,2 @@
-/* Optional deployment-wide public Supabase configuration. Never use service_role here.
-   Alternatively enter project URL and publishable/anon key in Settings on each device. */
-window.PORTAL_CONFIG = {url:"",key:""};
+/* Public browser connection only. No admin credentials. */
+window.PORTAL_CONFIG = {url:"https://drujpgkvnawevjfuagoh.supabase.co",key:"sb_publishable_LSGjqHCbiK-zWWlutB9kIA_l9rh9eSb"};
