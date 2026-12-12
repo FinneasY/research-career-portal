@@ -21,5 +21,20 @@
     ],
     "updated": [],
     "note": "Two official vacancy announcements and one official list entry (unverified) added."
+  },
+  {
+    "date": "2026-12-12",
+    "action": "incremental import",
+    "added": [
+      "polyu-260915005",
+      "hku-537767",
+      "yale-tobin-2027-28",
+      "mit-futuretech-firm-ai-adoption",
+      "berkeley-jpf05618",
+      "jpal-105606",
+      "mit-25760"
+    ],
+    "updated": [],
+    "note": "Seven official opportunities verified via PREDOC.org, university and J-PAL sites. Visa constraints and rolling conditions noted; historical records preserved."
   }
 ]
