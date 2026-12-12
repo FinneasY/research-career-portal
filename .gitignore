@@ -1,0 +1,5 @@
+*.env
+.env*
+private*.json
+backup*.json
+node_modules/

@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-12",
+    "action": "initial import",
+    "added": [
+      "hku-538058",
+      "hku-538097",
+      "hku-537873",
+      "hku-537716"
+    ],
+    "updated": [],
+    "note": "Four official HKU listings reviewed; no private information."
+  }
+]
