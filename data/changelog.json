@@ -76,5 +76,24 @@
     ],
     "updated": [],
     "note": "Expanded Hong Kong, US, European and global public research vacancies. Official PDF and listings checked where available, incomplete or older leads explicitly marked unverified. UVA vacancy excluded as employer reports filled. Existing records unchanged; no private data."
+  },
+  {
+    "date": "2026-12-13",
+    "action": "verification",
+    "added": [
+      "hku-537631",
+      "polyu-261211004",
+      "polyu-261211005"
+    ],
+    "updated": [
+      "hku-538058",
+      "hku-538097",
+      "polyu-261211003",
+      "polyu-260915005",
+      "eduhk-2601063",
+      "eduhk-2600738",
+      "eduhk-2601016"
+    ],
+    "note": "Official HKU and PolyU vacancies and EdUHK index checked; individual inaccessible PolyU listings marked unverified. No closures confirmed."
   }
 ]
