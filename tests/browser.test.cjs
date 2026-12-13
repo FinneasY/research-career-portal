@@ -72,7 +72,14 @@ assert.equal(await list.evaluate(e=>getComputedStyle(e).display),'flex');
 assert.ok(await list.evaluate(e=>e.scrollWidth>e.clientWidth),'long application stage should scroll horizontally');
 assert.ok(await list.evaluate(e=>e.scrollHeight<=e.clientHeight+2),'no vertical card pile');
 await lane.getByRole('button',{name:'Scroll right',exact:true}).click();
-await page.waitForFunction(()=>document.querySelector('.lane-list').scrollLeft>10);
+// Poll from Node instead of using waitForFunction, which evaluates a string
+// in the document and violates the production Content Security Policy.
+let didScroll=false;
+for(let attempt=0;attempt<40;attempt++){
+  if(await list.evaluate(e=>e.scrollLeft>10)){didScroll=true;break;}
+  await new Promise(resolve=>setTimeout(resolve,50));
+}
+assert.ok(didScroll,'right arrow should move the application lane');
 await lane.getByRole('button',{name:'Scroll left',exact:true}).click();
 assert.ok(await page.locator('.app-lane').first().evaluate(e=>e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2),'full-width swimlane');
 await page.locator('#appFilter').selectOption('interested');
