@@ -26,7 +26,9 @@ assert.equal(await page.locator('#view .metric').count(),12);
 const fold=page.locator('#view details.fold').first();if(await fold.count()){assert.equal(await fold.getAttribute('open'),null);await fold.locator('summary').click();assert.notEqual(await fold.getAttribute('open'),null);await fold.locator('summary').click();assert.equal(await fold.getAttribute('open'),null);}
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'dashboard overflow');
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
-assert.equal(await page.locator('#view article').count(),Math.min(jobs.length,12));
+assert.equal(await page.locator('#view article.job-row').count(),Math.min(jobs.length,12));
+assert.equal(await page.locator('.job-row').first().evaluate(e=>getComputedStyle(e).display),viewport.width>740?'grid':'flex');
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'job list overflow');
 await page.locator('#query').fill(jobs[0].id);
 assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter(j=>JSON.stringify(j).toLowerCase().includes(jobs[0].id.toLowerCase())).length));
 await page.locator('#query').fill('');
@@ -47,6 +49,32 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 assert.deepEqual(errors,[]);
 await page.close();
 }
-console.log('Public desktop/mobile browser tests passed');
+// Authenticated interface test with an entirely local fake client; never reads or writes live private data.
+const sample=require('../core.js').initial();
+const statuses=['interested','preparing','waiting','interview','offer'];
+for(let n=0;n<Math.min(jobs.length,20);n++)sample.applications[jobs[n].id]={status:n<12?'interested':statuses[n%statuses.length],priority:'P2',history:[]};
+for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+const page=await browser.newPage({viewport,colorScheme:'light'});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const mock='window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{id:"test-only",email:"test@example.invalid"}}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{state:'+JSON.stringify(sample)+',revision:0}})})})})})};';
+await page.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'application/javascript',body:mock}));
+await page.goto('http://127.0.0.1:'+server.address().port);
+await page.getByText('Private cloud connected · revision 0',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Applications',exact:true}).click();
+assert.equal(await page.locator('.app-item').count(),Object.keys(sample.applications).length);
+assert.ok(await page.locator('.app-lane').count()<=4);
+assert.ok(await page.locator('.lane-list').first().evaluate(e=>e.clientHeight<=Math.min(innerHeight*.64,590)+2||innerWidth<=740&&e.clientHeight<=372));
+await page.locator('#appFilter').selectOption('interested');
+assert.equal(await page.locator('.app-item').count(),Object.values(sample.applications).filter(a=>a.status==='interested').length);
+assert.equal(await page.locator('.app-lane').count(),1);
+await page.getByRole('button',{name:'Table',exact:true}).click();
+assert.equal(await page.locator('.app-table tbody tr').count(),Object.values(sample.applications).filter(a=>a.status==='interested').length);
+await page.getByRole('button',{name:'Kanban',exact:true}).click();
+await page.locator('#appFilter').selectOption('');
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'application overflow');
+assert.deepEqual(errors,[]);
+await page.close();
+}
+console.log('Public and mocked authenticated desktop/mobile browser tests passed');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
