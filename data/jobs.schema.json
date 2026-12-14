@@ -217,6 +217,14 @@
               "string",
               "null"
             ]
+          },
+          "priority_review_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Published priority submission or first-review date; not a final closing date."
           }
         }
       }

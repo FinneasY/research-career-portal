@@ -25,7 +25,7 @@ date.fromisoformat(doc['updated_at'])
 required=set(schema['properties']['jobs']['items']['required'])
 ids=set(); refs=set(); urls={}
 for j in doc['jobs']:
-    assert set(j)==required, ('unexpected/missing fields',j.get('id'))
+    assert required<=set(j)<=set(schema['properties']['jobs']['items']['properties']), ('unexpected/missing fields',j.get('id'))
     assert re.fullmatch(r'[a-z0-9][a-z0-9-]+',j['id'])
     assert j['id'] not in ids
     ids.add(j['id'])
@@ -33,8 +33,8 @@ for j in doc['jobs']:
         assert isinstance(j[k],str) and j[k].strip()
     assert j['status'] in ('open','rolling','unverified','closed','cancelled')
     assert isinstance(j['fields'],list) and all(isinstance(x,str) for x in j['fields'])
-    for k in ('first_seen','last_verified','posted','deadline'):
-        if j[k] is not None: date.fromisoformat(j[k])
+    for k in ('first_seen','last_verified','posted','deadline','priority_review_date'):
+        if j.get(k) is not None: date.fromisoformat(j[k])
     assert j['first_seen'] and j['last_verified'] and j['last_verified']>=j['first_seen']
     for k in ('url','apply_url'):
         if j[k] is not None:

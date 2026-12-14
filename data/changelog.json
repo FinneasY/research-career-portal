@@ -116,5 +116,18 @@
     ],
     "updated": [],
     "note": "PREDOC.org, NBER, AEA JOE, official university recruitment and research group websites checked. Thirteen distinct opportunities added; incomplete application evidence marked unverified, priority review dates distinguished from final deadlines. All existing jobs retained."
+  },
+  {
+    "date": "2026-12-13",
+    "action": "calendar metadata",
+    "added": [],
+    "updated": [
+      "cbpp-federal-fiscal-2027",
+      "northwestern-54944",
+      "bu-armitage-ostriker-2027",
+      "uchicago-jr35940",
+      "northwestern-kellogg-behavioral-2027"
+    ],
+    "note": "Structured five published priority/first-review dates separately from final deadlines. Northwestern law posting remains unverified; no personal schedule or application status changed."
   }
 ]
