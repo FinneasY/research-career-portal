@@ -27,6 +27,7 @@ const fold=page.locator('#view details.fold').first();if(await fold.count()){ass
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'dashboard overflow');
 await page.getByRole('button',{name:'Opportunities',exact:true}).click();
 assert.equal(await page.locator('#view article.job-row').count(),Math.min(jobs.length,12));
+assert.equal(await page.locator('#privateJobStatus').count(),0);
 assert.equal(await page.locator('.job-row').first().evaluate(e=>getComputedStyle(e).display),viewport.width>740?'grid':'flex');
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'job list overflow');
 await page.locator('#query').fill(jobs[0].id);
@@ -51,7 +52,7 @@ await page.close();
 }
 // Authenticated interface test with an entirely local fake client; never reads or writes live private data.
 const sample=require('../core.js').initial();
-const statuses=['interested','preparing','waiting','interview','offer'];
+const statuses=['interested','preparing','waiting','interview','offer','submitted'];
 for(let n=0;n<Math.min(jobs.length,20);n++)sample.applications[jobs[n].id]={status:n<12?'interested':statuses[n%statuses.length],priority:'P2',history:[]};
 for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
 const page=await browser.newPage({viewport,colorScheme:'light'});
@@ -64,6 +65,25 @@ assert.equal(await page.locator('.dash-section').count(),4);
 const pipeline=page.locator('.dash-section[data-section=pipeline]');
 assert.equal(await pipeline.locator('.dashboard-grid > .card').count(),3);
 assert.ok(await pipeline.evaluate(e=>{const cards=e.querySelectorAll('.card');return innerWidth<=740?cards[1].getBoundingClientRect().top>=cards[0].getBoundingClientRect().bottom:Math.abs(cards[1].getBoundingClientRect().left-cards[2].getBoundingClientRect().left)<2&&cards[2].getBoundingClientRect().top>=cards[1].getBoundingClientRect().bottom;}),'adaptive pipeline layout');
+await page.getByRole('button',{name:'Opportunities',exact:true}).click();
+const personal=page.locator('#privateJobStatus');
+for(const status of ['interested','preparing','submitted','waiting','untracked']){
+ await personal.selectOption(status);
+ const expected=jobs.filter(j=>status==='untracked'?!sample.applications[j.id]:sample.applications[j.id]?.status===status).map(j=>j.id);
+ const shown=await page.locator('.job-row').evaluateAll(es=>es.map(e=>e.dataset.jobId));
+ assert.equal(shown.length,Math.min(expected.length,12));
+ assert.ok(shown.every(id=>expected.includes(id)));
+}
+await personal.selectOption('interested');
+await page.locator('#query').fill(jobs[0].id);
+assert.deepEqual(await page.locator('.job-row').evaluateAll(es=>es.map(e=>e.dataset.jobId)),[jobs[0].id]);
+await page.locator('#query').fill('');
+await page.locator('#region').selectOption(jobs[0].region);
+assert.equal(await page.locator('.job-row').count(),Math.min(12,jobs.filter(j=>sample.applications[j.id]?.status==='interested'&&j.region===jobs[0].region).length));
+await page.locator('#region').selectOption('');
+await personal.selectOption('');
+assert.equal(await page.locator('.job-row').count(),Math.min(jobs.length,12));
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'private filter overflow');
 await page.getByRole('button',{name:'Applications',exact:true}).click();
 assert.equal(await page.locator('.app-item').count(),Object.keys(sample.applications).length);
 assert.ok(await page.locator('.app-lane').count()<=4);
