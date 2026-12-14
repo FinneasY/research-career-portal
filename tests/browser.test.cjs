@@ -87,6 +87,30 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 await page.getByRole('button',{name:'Applications',exact:true}).click();
 assert.equal(await page.locator('.app-item').count(),Object.keys(sample.applications).length);
 assert.ok(await page.locator('.app-lane').count()<=4);
+// The exact same shared detail modal must open from Opportunities, the submitted application card and the table.
+const submittedId=Object.keys(sample.applications).find(id=>sample.applications[id].status==='submitted');
+assert.ok(submittedId,'sample must include a submitted application');
+await page.getByRole('button',{name:'Opportunities',exact:true}).click();
+await page.locator('#query').fill(submittedId);
+await page.locator('.job-row').getByRole('button',{name:'Details',exact:true}).click();
+const expectedDetails=await page.locator('dialog').innerHTML();
+await page.getByRole('button',{name:'×',exact:true}).click();
+await page.locator('#query').fill('');
+await page.getByRole('button',{name:'Applications',exact:true}).click();
+await page.locator('#appFilter').selectOption('submitted');
+await page.locator('.app-item .app-title-link').first().click();
+assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
+await page.getByRole('button',{name:'×',exact:true}).click();
+await page.locator('.app-item').getByRole('button',{name:'Details',exact:true}).first().click();
+assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
+await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Table',exact:true}).click();
+await page.locator('.app-table').getByRole('button',{name:'Details',exact:true}).first().click();
+assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
+await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Kanban',exact:true}).click();
+await page.locator('#appFilter').selectOption('');
+
 const lane=page.locator('.app-lane').first(),list=lane.locator('.lane-list');
 assert.equal(await list.evaluate(e=>getComputedStyle(e).display),'flex');
 assert.ok(await list.evaluate(e=>e.scrollWidth>e.clientWidth),'long application stage should scroll horizontally');
