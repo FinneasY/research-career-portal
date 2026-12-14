@@ -95,5 +95,26 @@
       "eduhk-2601016"
     ],
     "note": "Official HKU and PolyU vacancies and EdUHK index checked; individual inaccessible PolyU listings marked unverified. No closures confirmed."
+  },
+  {
+    "date": "2026-12-13",
+    "action": "incremental import",
+    "added": [
+      "cuhk-260001yb",
+      "hku-538113",
+      "hkust-park-economic-history-ra",
+      "nber-959541",
+      "lse-477964",
+      "harvard-edlab-197858",
+      "harvard-shift-predoc-2027",
+      "uchicago-jr35940",
+      "uchicago-bfi-8201702003",
+      "uchicago-bfi-8197998003",
+      "northwestern-54944",
+      "northwestern-kellogg-behavioral-2027",
+      "upenn-workforce-futures-predoc"
+    ],
+    "updated": [],
+    "note": "PREDOC.org, NBER, AEA JOE, official university recruitment and research group websites checked. Thirteen distinct opportunities added; incomplete application evidence marked unverified, priority review dates distinguished from final deadlines. All existing jobs retained."
   }
 ]
