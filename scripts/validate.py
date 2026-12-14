@@ -2,14 +2,28 @@
 import json, re, sys, subprocess
 from pathlib import Path
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qsl
+def canonical_url(url):
+    """Retain vacancy-identifying query parameters; discard only known tracking keys."""
+    p = urlsplit(url)
+    tracking = {'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','fbclid','msclkid','mc_cid','mc_eid'}
+    query = tuple(sorted((k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+                         if k.lower() not in tracking))
+    return (p.netloc.lower(), p.path.rstrip('/'), query)
+
+# Regression checks for query-routed recruitment platforms and tracking links.
+assert canonical_url('https://jobs.polyu.edu.hk/job_detail.php?job=260915005') != canonical_url('https://jobs.polyu.edu.hk/job_detail.php?job=261211004')
+assert canonical_url('https://jobs.polyu.edu.hk/job_detail.php?job=261211004&utm_source=chatgpt') == canonical_url('https://jobs.polyu.edu.hk/job_detail.php?job=261211004')
+assert canonical_url('https://example.org/jobs?jobId=1&lang=en') == canonical_url('https://example.org/jobs?lang=en&jobId=1')
+assert canonical_url('https://example.org/jobs?jobId=1') != canonical_url('https://example.org/jobs?jobId=2')
+
 root=Path(__file__).resolve().parents[1]
 doc=json.loads((root/'data/jobs.json').read_text())
 schema=json.loads((root/'data/jobs.schema.json').read_text())
 assert set(doc)=={'version','updated_at','jobs'} and doc['version']==1
 date.fromisoformat(doc['updated_at'])
 required=set(schema['properties']['jobs']['items']['required'])
-ids=set(); refs=set(); urls=set()
+ids=set(); refs=set(); urls={}
 for j in doc['jobs']:
     assert set(j)==required, ('unexpected/missing fields',j.get('id'))
     assert re.fullmatch(r'[a-z0-9][a-z0-9-]+',j['id'])
@@ -25,8 +39,9 @@ for j in doc['jobs']:
     for k in ('url','apply_url'):
         if j[k] is not None:
             p=urlsplit(j[k]); assert p.scheme=='https' and p.netloc and not p.username and not p.password
-    p=urlsplit(j['url']); canonical=(p.netloc.lower(),p.path.rstrip('/'))
-    assert canonical not in urls; urls.add(canonical)
+    canonical=canonical_url(j['url'])
+    assert canonical not in urls, ('duplicate vacancy URL', urls.get(canonical), j['id'])
+    urls[canonical]=j['id']
     if j['ref']:
         ref=(j['institution'].casefold(),j['ref'])
         assert ref not in refs; refs.add(ref)
