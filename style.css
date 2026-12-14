@@ -30,3 +30,34 @@
 
 /* Shared job details from the application board and table. */
 .app-title-link{font:inherit;font-weight:inherit;line-height:inherit;padding:0;border:0;border-radius:2px;background:transparent;color:var(--link);text-align:left;white-space:normal;overflow-wrap:anywhere;width:auto}.app-title-link:hover{background:transparent;text-decoration:underline}.app-item-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px}.app-item-actions select{min-width:0;width:100%}.app-item-actions button{padding:5px 7px;white-space:nowrap}.app-table-actions{display:flex;gap:5px;flex-wrap:wrap}.app-detail-button{color:var(--link)}@media(max-width:740px){.app-item-actions button{font-size:12px;padding:5px 6px}}
+
+/* Responsive shared vacancy detail: no two-column field table, no horizontal squeeze. */
+dialog.job-detail-modal{width:min(760px,calc(100% - 32px));max-width:100%;max-height: min(88vh,900px);max-height:min(88dvh,900px);padding:0;overflow:hidden}
+dialog.job-detail-modal[open]{display:flex;flex-direction:column}
+.job-detail-modal .modal-heading{flex:none;align-items:flex-start;gap:14px;padding:20px 24px 15px;border-bottom:1px solid var(--line);background:var(--surface)}
+.job-detail-modal .modal-heading h2{flex:1;min-width:0;overflow-wrap:anywhere;font-size:22px;line-height:1.3;margin:0}
+.job-detail-modal .modal-heading button{flex:0 0 38px;width:38px;height:38px;font-size:25px;padding:0;line-height:1}
+.job-detail-body{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:18px 24px 22px;scrollbar-width:thin}
+.detail-intro p{margin:0 0 5px;overflow-wrap:anywhere}.detail-institution{font-weight:600;color:var(--heading);font-size:17px}.detail-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0}.detail-tags .tag{margin:0;overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.detail-highlights{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin:18px 0 4px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0}
+.detail-pair{min-width:0}.detail-pair dt{color:var(--secondary);font-size:13px;line-height:1.4;margin-bottom:4px}.detail-pair dd{margin:0;color:var(--text);font-size:16px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}.detail-wide{grid-column:1/-1}
+.detail-section{padding:17px 0;border-bottom:1px solid var(--line)}.detail-section:last-child{border:0}.detail-section h3{font-size:17px;margin:0 0 12px;color:var(--heading)}.detail-prose{font-size:16px;line-height:1.65;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.detail-match{font-size:23px;font-weight:600;color:var(--link);margin:0 0 8px}
+.job-detail-footer{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:13px 24px;background:var(--surface);border-top:1px solid var(--line)}
+.job-detail-footer .detail-action,.job-detail-footer button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;flex:1 1 150px;border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:14px;line-height:1.35;text-align:center;white-space:normal}
+.job-detail-footer .detail-primary{background:var(--soft);color:var(--link);font-weight:600;border-color:var(--accent)}
+@media(max-width:740px){
+ dialog.job-detail-modal{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100%;max-height:100dvh;border:0;border-radius:0}
+ .job-detail-modal .modal-heading{padding: max(14px,env(safe-area-inset-top)) 16px 12px;gap:10px}
+ .job-detail-modal .modal-heading h2{font-size:20px;line-height:1.35}
+ .job-detail-modal .modal-heading button{width:44px;height:44px;flex-basis:44px}
+ .job-detail-body{padding:16px 16px 22px}
+ .detail-highlights{padding:13px;margin:16px 0 0}
+ .detail-grid{grid-template-columns:minmax(0,1fr);gap:12px}.detail-highlights .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .detail-pair dt{font-size:13px}.detail-pair dd{font-size:16px}
+ .detail-section{padding:17px 0}.detail-section h3{font-size:17px}.detail-prose{font-size:16px;line-height:1.65}
+ .job-detail-footer{padding:10px 12px max(10px,env(safe-area-inset-bottom));gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .job-detail-footer .detail-action,.job-detail-footer button{min-height:44px;font-size:14px;min-width:0;padding:7px}
+ .job-detail-footer .detail-manage{grid-column:1/-1}
+}
+@media(max-width:350px){.detail-highlights .detail-grid{grid-template-columns:minmax(0,1fr)}.job-detail-modal .modal-heading h2{font-size:18px}}

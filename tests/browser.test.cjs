@@ -38,7 +38,21 @@ assert.equal(await page.locator('#view article').count(),Math.min(12,jobs.filter
 await page.locator('#jobStatus').selectOption('');
 await page.getByRole('button',{name:'Details',exact:true}).first().click();
 assert.equal(await page.locator('dialog').isVisible(),true);
-await page.getByRole('button',{name:'×',exact:true}).click();
+const detailModal=page.locator('dialog.job-detail-modal');
+assert.equal(await detailModal.count(),1);
+assert.equal(await detailModal.locator('table').count(),0);
+assert.equal(await detailModal.getByRole('heading',{name:'Eligibility and skills'}).count(),1);
+assert.ok(await detailModal.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'detail modal horizontal overflow');
+assert.ok(await detailModal.locator('.job-detail-body').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'detail body horizontal overflow');
+assert.ok(await detailModal.locator('.job-detail-body').evaluate(e=>{const d=e.getBoundingClientRect(),f=e.nextElementSibling.getBoundingClientRect();return d.bottom<=f.top+2&&f.bottom<=innerHeight+2}),'detail footer remains accessible');
+if(viewport.width<=740){
+ assert.ok(await detailModal.evaluate(e=>e.getBoundingClientRect().width>=innerWidth-2),'mobile detail full width');
+ await page.setViewportSize({width:320,height:568});
+ assert.ok(await detailModal.locator('.job-detail-body').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'320px detail overflow');
+ await page.setViewportSize(viewport);
+}
+
+await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.locator('#theme').click();
 assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
 await page.locator('#lang').click();
@@ -94,20 +108,20 @@ await page.getByRole('button',{name:'Opportunities',exact:true}).click();
 await page.locator('#query').fill(submittedId);
 await page.locator('.job-row').getByRole('button',{name:'Details',exact:true}).click();
 const expectedDetails=await page.locator('dialog').innerHTML();
-await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.locator('#query').fill('');
 await page.getByRole('button',{name:'Applications',exact:true}).click();
 await page.locator('#appFilter').selectOption('submitted');
 await page.locator('.app-item .app-title-link').first().click();
 assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
-await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.locator('.app-item').getByRole('button',{name:'Details',exact:true}).first().click();
 assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
-await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.getByRole('button',{name:'Table',exact:true}).click();
 await page.locator('.app-table').getByRole('button',{name:'Details',exact:true}).first().click();
 assert.equal(await page.locator('dialog').innerHTML(),expectedDetails);
-await page.getByRole('button',{name:'×',exact:true}).click();
+await page.getByRole('button',{name:'Close',exact:true}).click();
 await page.getByRole('button',{name:'Kanban',exact:true}).click();
 await page.locator('#appFilter').selectOption('');
 
