@@ -154,5 +154,23 @@
       "lse-477964"
     ],
     "note": "Employer listings and academic job board notices rechecked; direct application not independently confirmed for unverified additions."
+  },
+  {
+    "date": "2026-12-18",
+    "action": "verify research opportunities",
+    "added": [
+      "hku-538156",
+      "polyu-261102015"
+    ],
+    "updated": [
+      "hku-538058",
+      "hku-538097",
+      "hku-537873",
+      "eduhk-2601046",
+      "ifh-goettingen-kipra-2026",
+      "hku-538113",
+      "lse-477964"
+    ],
+    "note": "Official vacancies checked; elapsed published closing dates marked closed. No private data."
   }
 ]
