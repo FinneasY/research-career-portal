@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "jobs": [
     {
       "institution": "The University of Hong Kong",
@@ -2280,6 +2280,45 @@
       "apply_url": "https://jobs.polyu.edu.hk/job_detail.php?job=261102015",
       "salary_note": null,
       "priority_review_date": "2026-11-16"
+    },
+    {
+      "institution": "Weill Cornell Medicine",
+      "region": "United States",
+      "type": "Research Assistant",
+      "remote": null,
+      "salary": null,
+      "currency": null,
+      "visa": null,
+      "first_seen": "2026-12-19",
+      "last_verified": "2026-12-19",
+      "status": "unverified",
+      "source_type": "social media",
+      "verification": "Recruitment details from a Xiaohongshu advertisement; PI identity, institutional email and research scope corroborated by official Weill Cornell profiles on 2026-12-19. No independent official vacancy listing or current opening confirmed; advertisement indicates rolling review.",
+      "paid": null,
+      "id": "weill-cornell-xiao-mental-health-ra-2027",
+      "ref": null,
+      "department": "Population Health Sciences / Psychiatry – X_PLORE Lab",
+      "title": "Research Assistant – AI, Causal Inference and Youth Mental Health",
+      "pi": "Yunyu Xiao",
+      "fields": [
+        "Mental Health",
+        "Public Policy",
+        "AI and Social Science",
+        "Computational Social Science",
+        "Health Equity",
+        "Well-being"
+      ],
+      "description": "One full-time and one part-time RA advertised in New York. Research on youth mental health and suicide prevention using machine learning, LLMs and causal inference; social determinants, genetics, public policy and social media. Flexible early-2027 start. Mentoring, potential publication authorship and NIH project experience advertised. Email CV and writing or code sample with subject RA application.",
+      "work_type": "full-time/part-time",
+      "duration_months": null,
+      "degree": "Relevant master's-level background in data science, statistics, computer science, public health or psychology; completion requirement not explicit",
+      "skills": "R / Python / Stata / SQL; machine learning, LLMs and EHR data desirable",
+      "email": "yux4008@med.cornell.edu",
+      "posted": null,
+      "deadline": null,
+      "url": "https://gradschool.weill.cornell.edu/person/yunyu-xiao",
+      "apply_url": null,
+      "salary_note": null
     }
   ]
 }
