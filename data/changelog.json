@@ -181,5 +181,23 @@
     ],
     "updated": [],
     "note": "Social-media recruitment lead added; PI and email corroborated by Weill Cornell Medicine official profile, vacancy itself unverified. No private data."
+  },
+  {
+    "date": "2026-12-21",
+    "action": "verify research opportunities",
+    "added": [
+      "polyu-261218003",
+      "polyu-261215012",
+      "polyu-261216001",
+      "polyu-261215013",
+      "polyu-261218020",
+      "polyu-261218021",
+      "polyu-261218018"
+    ],
+    "updated": [
+      "hku-538113",
+      "hku-538156"
+    ],
+    "note": "Official PolyU and HKU vacancies verified; first-review dates separated from final deadlines. Existing history retained."
   }
 ]
