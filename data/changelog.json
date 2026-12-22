@@ -199,5 +199,24 @@
       "hku-538156"
     ],
     "note": "Official PolyU and HKU vacancies verified; first-review dates separated from final deadlines. Existing history retained."
+  },
+  {
+    "date": "2026-12-22",
+    "action": "verify research opportunities",
+    "added": [
+      "polyu-261211002",
+      "umich-isr-jpr-2027"
+    ],
+    "updated": [
+      "mit-futuretech-firm-ai-adoption",
+      "harvard-shift-predoc-2027",
+      "polyu-261218003",
+      "polyu-261215012",
+      "polyu-261216001",
+      "polyu-261215013",
+      "polyu-261218021",
+      "polyu-261218018"
+    ],
+    "note": "Added PolyU housing research and the forthcoming Michigan ISR cohort. Updated the Shift deadline to January 21 and rechecked MIT FutureTech and six PolyU listings."
   }
 ]
