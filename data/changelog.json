@@ -218,5 +218,20 @@
       "polyu-261218018"
     ],
     "note": "Added PolyU housing research and the forthcoming Michigan ISR cohort. Updated the Shift deadline to January 21 and rechecked MIT FutureTech and six PolyU listings."
+  },
+  {
+    "date": "2026-12-22",
+    "action": "verify research opportunities",
+    "added": [
+      "utexas-empct-2027",
+      "harvard-17204",
+      "berkeley-jpf05557",
+      "umass-amherst-510469",
+      "lsu-r00122880",
+      "american-university-r4938",
+      "caltech-11205"
+    ],
+    "updated": [],
+    "note": "Added seven US university research opportunities in applied economics and policy evaluation; one listing is pending live vacancy verification. Preserved historical vacancies and distinguished priority reviews from final deadlines."
   }
 ]
