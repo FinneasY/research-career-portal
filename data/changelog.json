@@ -307,5 +307,16 @@
       "berkeley-jpf05557"
     ],
     "note": "Merged verified prior-day candidates and newly verified opportunities; corrected deadline and priority-review distinctions, updated sponsorship statements, and preserved all historic IDs. Listings with unresolved live application availability are marked unverified."
+  },
+  {
+    "date": "2026-12-24",
+    "action": "verify research opportunities",
+    "added": [
+      "nyush-2026-16040",
+      "nyush-caser-visiting-research",
+      "nyush-economics-qingyuan-chai-ra"
+    ],
+    "updated": [],
+    "note": "Added an officially open NYU Shanghai information systems and technology predoc and two relevant research affiliation/faculty inquiry leads. Unconfirmed intake and eligibility are marked unverified; no finance/accounting vacancies added."
   }
 ]
