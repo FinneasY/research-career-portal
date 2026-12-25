@@ -318,5 +318,47 @@
     ],
     "updated": [],
     "note": "Added an officially open NYU Shanghai information systems and technology predoc and two relevant research affiliation/faculty inquiry leads. Unconfirmed intake and eligibility are marked unverified; no finance/accounting vacancies added."
+  },
+  {
+    "date": "2026-12-25",
+    "action": "verify research opportunities",
+    "added": [
+      "berkeley-jpf05639",
+      "berkeley-jpf05553",
+      "ucsb-jpf03185",
+      "harvard-cid-rema-hanna-105614",
+      "mit-26262",
+      "polyu-261118007",
+      "polyu-261203009",
+      "polyu-261118003",
+      "polyu-261218017",
+      "polyu-261123008",
+      "ntu-r00026717",
+      "ntu-r00026030",
+      "newcastle-30086",
+      "newcastle-30079",
+      "lincoln-chs126a",
+      "cambridge-nr52058",
+      "dartmouth-197623",
+      "dartmouth-194525"
+    ],
+    "updated": [
+      "yale-tobin-2027-28",
+      "mit-25760",
+      "rfberlin-cream-data-20261117",
+      "diw-soep-8-26-st",
+      "lshtm-php-ghd-2026-15",
+      "eui-rsc-30-2026",
+      "bu-armitage-ostriker-2027",
+      "duke-1450534300",
+      "liverpool-119834",
+      "sheffield-3530",
+      "uchicago-bfi-8197998003",
+      "hku-537806",
+      "cambridge-xn51757",
+      "polyu-261218021",
+      "stanford-202186"
+    ],
+    "note": "Added verified public research vacancies across US universities, Hong Kong, Singapore and the UK, and rechecked existing listings. Clarified degree, visa, pay and application timing where explicitly published. All historical records preserved."
   }
 ]
