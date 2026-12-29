@@ -593,5 +593,18 @@
       "urban-r-801655"
     ],
     "note": "Added US, Hong Kong, Singapore and APEC research opportunities, distinguishing current recruitment from unverified application access. Rechecked upcoming deadlines and rolling listings; closed one vacancy after its final date in the employer local time zone. Preserved every historical ID and first-seen date."
+  },
+  {
+    "date": "2026-12-29",
+    "action": "verify research opportunities",
+    "added": [
+      "nus-34900",
+      "smu-inclusive-ai-governance-ra",
+      "un-dpo-290062"
+    ],
+    "updated": [
+      "stanford-201845"
+    ],
+    "note": "Added late-verified AI/behavioral economics and AI governance opportunities, plus an international research internship. Corrected official Stanford lab name. Preserved all prior IDs and dates."
   }
 ]
